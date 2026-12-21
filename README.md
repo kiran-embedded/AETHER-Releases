@@ -1,61 +1,73 @@
-# AETHER Kernel Releases
+<p align="center">
+  <img src="https://raw.githubusercontent.com/kiran-embedded/AETHER-Releases/main/assets/banner.png" alt="AETHER Kernel" width="100%">
+</p>
 
-Official pre-compiled flashable release packages and companion tools for **Xiaomi Redmi Note 10** (`mojito` / `sunny`) running **Android 16 and Android 17**.
+<h1 align="center">⚡ AETHER Kernel — Redmi Note 10 (<code>mojito</code> / <code>sunny</code>)</h1>
 
----
+<p align="center">
+  <a href="https://github.com/kiran-embedded/AETHER-Releases/releases/latest"><img src="https://img.shields.io/badge/Latest-v2.2-10b981.svg?style=flat-square" alt="Latest v2.2"></a>
+  <img src="https://img.shields.io/badge/Kernel-4.14.357-success.svg?style=flat-square" alt="Kernel 4.14.357">
+  <img src="https://img.shields.io/badge/Android-16%20%7C%2017-blue.svg?style=flat-square" alt="Android 16 | 17">
+  <img src="https://img.shields.io/badge/CPUFreq-Reflex-blueviolet.svg?style=flat-square" alt="Reflex">
+  <img src="https://img.shields.io/badge/CPUIdle-Nap%20v0.7.0-0ea5e9.svg?style=flat-square" alt="Nap v0.7.0">
+  <img src="https://img.shields.io/badge/Stealth-SuSFS%20v2.4.0-10b981.svg?style=flat-square" alt="SuSFS v2.4.0">
+</p>
 
-## 📱 Device Specifications & Target
-* **Device**: Xiaomi Redmi Note 10 (`mojito` / `sunny`)
-* **SoC**: Qualcomm Snapdragon 678 (SM6150)
-* **Kernel Version**: Linux 4.14.357-AETHER-CORE
-* **Compiler**: Clang 18 + ThinLTO + Performance Optimizations (-O2)
-* **Android Compatibility**: Android 16 (A16) & Android 17 (A17)
-
----
-
-## ⚡ Key Architectural Features
-
-### 1. CPU & Memory Subsystem
-* **BORE CPU Scheduler**: Burst-Oriented Response Enhancer (v5.1.0) paired with Energy-Aware Scheduling (EAS) to eliminate interactive UI frame drops during background multi-tasking.
-* **MGLRU (Multi-Gen LRU)**: High-performance generational page reclamation backport (sysfs enabled at `0x0003`) yielding up to 40% less CPU utilization under severe memory pressure.
-* **High-Efficiency ZRAM**: 3 GB ZRAM pool utilizing the LZ4 compression algorithm (~3.15x compression ratio).
-
-### 2. Hardware Drivers & Battery Protection
-* **Hardware Bypass Charging**: True PMIC power-path isolation using Qualcomm PM6150 / SMB5 NVDC votables. Powers motherboard system rails directly from the charger with 0 mA battery draw during gaming sessions.
-* **180 Hz Touch Digitizer**: FocalTech FT3418 active register tuning configured for 5.5 ms scan period (~180 Hz sampling rate) for lower touch input latency.
-* **Hi-Fi Class-H Audio**: Qualcomm WCD937x codec enhancements with direct headphone gain staging sysfs controls.
-
-### 3. Security & Root Cloaking
-* **USB Data Shield**: In-kernel controller-level protection (`/proc/sys/kernel/deny_new_usb`) that pulls down the D+ pullup resistor in the Qualcomm DWC3 PHY, blocking untrusted data transfers while allowing full charging power.
-* **KernelSU & SuSFS v2.3.0**: Native in-kernel stealth filesystem cloaking to pass strict safety and banking application integrity checks.
-* **Re-Kernel v11.7**: Integrated Binder transaction protection, signal shielding, and Netfilter firewall mitigation against port scans.
+<p align="center">
+  Official release hub for <b>AETHER Kernel</b> on Xiaomi Redmi Note 10 (<code>mojito</code> / <code>sunny</code>, Qualcomm SM6150).
+</p>
 
 ---
 
-## 📦 Package Overview
+## ✨ Latest Release — `v2.2`
 
-| Package Name | Purpose | How to Install |
-| :--- | :--- | :--- |
-| **`AETHER-Kernel-mojito-v*.zip`** | Main Kernel Boot Image (AnyKernel3) | Flash in Recovery (TWRP / OrangeFox) |
-| **`AETHER-Kernel-Control-WebUI-v*.zip`** | WebUI Control Dashboard + APK Service | Flash in KernelSU / Magisk Manager |
-| **`AETHER-SuSFS-Stock-Spoofer-v*.zip`** | Root & Mount Cloaking Module | Flash in KernelSU / Magisk Manager |
+| Detail | Value |
+| --- | --- |
+| **Device** | Xiaomi Redmi Note 10 (`mojito` / `sunny`) |
+| **Kernel** | Linux `4.14.357` |
+| **Android** | Android 16 & Android 17 ROMs |
+| **Root** | Multi-Manager (KernelSU, KernelSU-Next UAPI v5+) |
+| **Stealth** | SuSFS `v2.4.0` · NoMount |
+| **CPUFreq / CPUIdle** | `reflex` · `nap` (`v0.7.0`) |
+| **I/O Scheduler** | `kyber` (`blk-mq`) |
+| **ZRAM** | Multi-compression (`lz4` primary + `zstd` recompression) |
+
+### What's New in `v2.2`
+- Replaced WebUI module with standalone **Aether Control** app
+- Added **Adreno Boost** in Aether Control app
+- Updated **Nap** idle governor (Neural Adaptive Predictor `v0.7.0`)
+- Tuned thermal engine for cooler temps and sustained performance
+- Smoother wake-up after deep sleep (no micro-stutters)
+- Overall memory, multitasking, and system stability improvements
+
+### Quick Settings Tiles
+- **Bypass Charging** · **DC Dimming** · **Sunlight HBM**
+- **Hi-Fi Audio** · **USB Shield** · **FPS Meter**
 
 ---
 
-## 🚀 Installation Instructions
+## 📥 Installation
 
-### First Time Installation (Clean Flash Recommended):
-1. Download the latest **`AETHER-Kernel-mojito-v*.zip`** from [Releases](https://github.com/kiran-embedded/AETHER-Releases/releases).
-2. Reboot into custom recovery (**TWRP** or **OrangeFox**).
-3. *(Optional but recommended)*: Take a backup of your existing `boot` and `dtbo` partitions.
-4. Flash `AETHER-Kernel-mojito-v*.zip`.
-5. *(Optional for Root Cloaking)*: Flash `AETHER-SuSFS-Stock-Spoofer-v2.3.0.zip`.
-6. Reboot to system.
-7. *(Optional for In-Tree WebUI)*: Open KernelSU or Magisk and install `AETHER-Kernel-Control-WebUI-v*.zip`. Access the dashboard at `http://localhost:8080` in any web browser.
+1. Download **`AETHER-Kernel-v2.2-mojito.zip`** from [**Releases**](https://github.com/kiran-embedded/AETHER-Releases/releases/latest).
+2. Reboot to recovery (PBRP / TWRP / OrangeFox).
+3. Flash the ZIP — your boot image is automatically backed up to `/sdcard`.
+4. Reboot to system.
+
+> **Tip:** Flash cleanly over your ROM's stock boot image when switching from another custom kernel.
 
 ---
 
-## 🤝 Credits & Acknowledgements
-* **Lead Developer**: Kiran Embedded (`@kiran-embedded`)
-* **Contributors & Testers**: `@Whiteduck07`, `@ham1do`, `@saxo06`
-* Upstream Linux Kernel & Android Open Source Project (AOSP) communities.
+## 🔗 Links
+
+- **Releases:** [kiran-embedded/AETHER-Releases](https://github.com/kiran-embedded/AETHER-Releases/releases)
+- **Kernel Source:** [AETHER-Kernel-mojito-OSS](https://github.com/kiran-embedded/AETHER-Kernel-mojito-OSS)
+- **Base Kernel:** [ximi-mojito](https://github.com/ximi-mojito/android_kernel_xiaomi_mojito)
+- **Managers:** [KernelSU](https://github.com/tiann/KernelSU/releases) · [KSU Next](https://t.me/Rom_project/48125) · [Spoofed](https://t.me/Rom_project/52351)
+- **Stealth Modules:** [SuSFS](https://github.com/sidex15/susfs4ksu-module) · [NoMount](https://github.com/maxsteeel/nomount)
+
+---
+
+## 🙏 Credits & Special Thanks
+
+- **Testers & Supporters:** `@Whiteduck07`, `@ham1do`, `@saxo06`, `@MasMasBertelur`
+- **Upstream & Ecosystem:** `ximi-mojito`, `osm0sis` (AnyKernel3), `tiann` / `backslashxx` / `rifsxd` (KernelSU / Next), `simonpunk` / `sidex15` (SuSFS), `maxsteeel` (NoMount), `Masahito Suzuki` / `firelzrd` (BORE / Reflex / Nap), Google, Qualcomm, Xiaomi.
